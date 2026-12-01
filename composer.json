@@ -2,11 +2,11 @@
     "name": "alekseon/widget-forms",
     "description": "N/A",
     "require": {
-		"alekseon/custom-forms-frontend": "^100.1.0",
+		"alekseon/custom-forms-frontend": "^100.2.4",
         "alekseon/widget-forms-re-captcha": "100.2.*"
     },
     "type": "magento2-module",
-    "version": "102.5.13",
+    "version": "102.5.14",
     "license": [
         "OSL-3.0",
         "AFL-3.0"
