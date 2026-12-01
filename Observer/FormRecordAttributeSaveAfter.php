@@ -21,5 +21,6 @@ class FormRecordAttributeSaveAfter implements ObserverInterface
         if ($frontendInputBlock = $attribute->getFrontendInputBlock()) {
             $attribute->setAttributeExtraParam('frontend_input_block', $frontendInputBlock);
         }
+        $attribute->setAttributeExtraParam('frontend_input_width', (int) $attribute->getFrontendInputWidth());
     }
 }

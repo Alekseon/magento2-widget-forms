@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 namespace Alekseon\WidgetForms\Block\Adminhtml\Form\Edit\Tab\WidgetSettings;
 
+use Alekseon\WidgetForms\Model\Attribute\Source\InputWidth;
 use Magento\Backend\Block\Template;
 use Magento\Backend\Block\Template\Context;
 use Magento\Framework\Registry;
@@ -32,21 +33,28 @@ class FrontendView extends Template
      * @var Json
      */
     private $json;
+    /**
+     * @var InputWidth
+     */
+    protected $inputWidthSource;
 
     /**
      * @param Context $context
      * @param Registry $registry
      * @param Json $json
+     * @param InputWidth $inputWidthSource
      * @param array $data
      */
     public function __construct(
         Context $context,
         Registry $registry,
         Json $json,
+        InputWidth $inputWidthSource,
         array $data = []
     ) {
         $this->registry = $registry;
         $this->json = $json;
+        $this->inputWidthSource = $inputWidthSource;
         parent::__construct($context, $data);
     }
 
@@ -87,7 +95,14 @@ class FrontendView extends Template
         }
 
         $fields = [];
+        $widthOptions = $this->inputWidthSource->getOptions();
+
         foreach ($form->getFieldsCollection() as $field) {
+            $width = $field->getAttributeExtraParam('frontend_input_width');
+            if (!isset($widthOptions[$width])) {
+                $width = InputWidth::DEFAULT_WIDTH;
+            }
+
             $typeConfig = $field->getFrontendInputTypeConfig();
             $fields[] = [
                 'id' => (string) $field->getId(),
@@ -95,7 +110,7 @@ class FrontendView extends Template
                 'type' => $typeConfig ? (string) __($typeConfig->getLabel()) : (string) $field->getFrontendInput(),
                 'group_code' => (string) $field->getGroupCode(),
                 'sort_order' => (int) $field->getSortOrder(),
-                'width' => 100, // MOCK - saved getAttributeExtraParam('frontend_width'), validated, default 100
+                'width' => $width,
             ];
         }
 
@@ -103,12 +118,7 @@ class FrontendView extends Template
             'multipleSteps' => (bool) $form->getEnableMultipleSteps(),
             'tabs' => $tabs,
             'fields' => $fields,
-            'widthOptions' => [
-                ['value' => 25, 'label' => '25%'],
-                ['value' => 50, 'label' => '50%'],
-                ['value' => 75, 'label' => '75%'],
-                ['value' => 100, 'label' => '100%'],
-            ],
+            'widthOptions' => $this->inputWidthSource->getAllOptions(),
         ]);
     }
 

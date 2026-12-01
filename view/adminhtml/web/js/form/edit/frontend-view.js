@@ -69,6 +69,10 @@ define([
                 );
             });
 
+            select.on('change', function () {
+                fieldsTabInput(field.id, 'frontend_input_width').val($(this).val()).trigger('change');
+            });
+
             return select;
         }
 
@@ -141,6 +145,7 @@ define([
                 var row = $(this),
                     id = row.data('field-id'),
                     sortOrderInput = fieldsTabInput(id, 'sort_order'),
+                    inputWidthInput = fieldsTabInput(id, 'frontend_input_width'),
                     labelInput = fieldsTabInput(id, 'frontend_label'),
                     groupInput = fieldsTabInput(id, 'group_code'),
                     removed = !sortOrderInput.length; // field removed in "Form Fields" (fieldset deleted from DOM)
@@ -155,6 +160,9 @@ define([
                 }
                 if (groupInput.length) {
                     row.attr('data-group-code', groupInput.val());
+                }
+                if (inputWidthInput.length) {
+                    row.find('.col-width select').val(inputWidthInput.val());
                 }
             });
 
