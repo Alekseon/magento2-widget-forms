@@ -98,7 +98,7 @@ class FrontendView extends Template
         $widthOptions = $this->inputWidthSource->getOptions();
 
         foreach ($form->getFieldsCollection() as $field) {
-            $width = $field->getAttributeExtraParam('frontend_input_width');
+            $width = $field->getAttributeExtraParam('frontend_input_width') ?? '';
             if (!isset($widthOptions[$width])) {
                 $width = InputWidth::DEFAULT_WIDTH;
             }
