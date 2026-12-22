@@ -10,6 +10,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Added
 ### Removed
 
+## [102.5.15] - 2026-12-22
+### Fixed
+- fixed fatal error in `getCacheKeyInfo()` when the widget form is missing (https://github.com/Alekseon/magento2-widget-forms/pull/33)
+- PHP 8.5: avoid null array offsets for fields without `group_code` or `frontend_input_width` (https://github.com/Alekseon/magento2-widget-forms/pull/34)
+
 ## [102.5.14] - 2026-12-01
 ### Added
 - "Frontend View" fieldset in Widget Settings: drag & drop field order and field width (25 / 50 / 75 / 100%)
@@ -44,7 +49,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## [102.5.7] - 2026-02-11
 ### Fixed
 - fix error element ID already exists when Blocks HTML output cache is disabled.
-<<<<<<< HEAD
 ### Changed
 - cache key include default values, for ask about product, sku value were cached.
 

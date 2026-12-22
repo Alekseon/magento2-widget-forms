@@ -179,9 +179,9 @@ class WidgetForm extends \Magento\Framework\View\Element\Template
         $fields = $this->getFormFieldsCollection();
         /** @var Attribute $attribute */
         foreach ($fields as $attribute) {
-            $tabCode = $attribute ? $attribute->getGroupCode() : '';
+            $tabCode = $attribute ? (string) $attribute->getGroupCode() : '';
             /** @var Tab $tabBlock */
-            $tabBlock = $this->tabBlocks[$tabCode ?? ''] ?? reset($this->tabBlocks);
+            $tabBlock = $this->tabBlocks[$tabCode] ?? reset($this->tabBlocks);
             $fieldBlockAlias = 'form_field_' . $attribute->getAttributeCode();
             $tabBlock->addChild(
                 $fieldBlockAlias,
