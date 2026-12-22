@@ -314,11 +314,11 @@ class WidgetForm extends \Magento\Framework\View\Element\Template
         $cacheKeyInfo = parent::getCacheKeyInfo();
         if ($this->getForm()) {
             $cacheKeyInfo['widget_data'] =  $this->serialize();
-        }
 
-        foreach ($this->getFormFieldsCollection() as $field) {
-            if ($field->getData('default_value') !== '') {
-                $cacheKeyInfo['value_' . $field->getAttributeCode()] = $field->getData('default_value');
+            foreach ($this->getFormFieldsCollection() as $field) {
+                if ($field->getData('default_value') !== '') {
+                    $cacheKeyInfo['value_' . $field->getAttributeCode()] = $field->getData('default_value');
+                }
             }
         }
 
