@@ -53,7 +53,7 @@ class AddFrontendInputWidthOption implements ObserverInterface
             ];
         }*/
 
-        $inputWidth = $attribute->getAttributeExtraParam('frontend_input_width');
+        $inputWidth = $attribute->getAttributeExtraParam('frontend_input_width') ?? '';
         if (!isset($options[$inputWidth])) {
             $inputWidth = InputWidth::DEFAULT_WIDTH;
         }
